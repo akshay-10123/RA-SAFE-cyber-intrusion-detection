@@ -1,6 +1,6 @@
 {
-  "temperature": 0.8553126159395422,
-  "conf_threshold": 0.65,
-  "rel_threshold": 0.25,
+  "temperature": 0.763480551300388,
+  "conf_threshold": 0.45,
+  "rel_threshold": 0.15,
   "is_calibrated": true
 }

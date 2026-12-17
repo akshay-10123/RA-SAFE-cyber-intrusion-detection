@@ -24,8 +24,8 @@ class SelectiveClassifier:
     def __init__(
         self,
         temperature: float = 1.0,
-        conf_threshold: float = 0.70,
-        rel_threshold: float = 0.30,
+        conf_threshold: float = 0.45,
+        rel_threshold: float = 0.15,
     ) -> None:
         self.temperature: float = temperature
         self.conf_threshold: float = conf_threshold
@@ -75,8 +75,8 @@ class SelectiveClassifier:
         preds = np.argmax(val_probs, axis=-1)
         max_rel = np.max(val_reliabilities, axis=-1)
 
-        best_conf = 0.65
-        best_rel = 0.25
+        best_conf = 0.45
+        best_rel = 0.15
         best_coverage = 0.0
 
         conf_grid = np.linspace(0.40, 0.95, 23)
@@ -239,8 +239,8 @@ class SelectiveClassifier:
             data = json.load(f)
         inst = cls(
             temperature=float(data.get("temperature", 1.0)),
-            conf_threshold=float(data.get("conf_threshold", 0.70)),
-            rel_threshold=float(data.get("rel_threshold", 0.30)),
+            conf_threshold=float(data.get("conf_threshold", 0.45)),
+            rel_threshold=float(data.get("rel_threshold", 0.15)),
         )
         inst.is_calibrated = data.get("is_calibrated", True)
         return inst

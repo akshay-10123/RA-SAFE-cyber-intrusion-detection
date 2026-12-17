@@ -30,6 +30,7 @@ from dashboard.explainable_alerts import show_explainable_alerts  # noqa: E402
 from dashboard.live_streaming import show_live_streaming  # noqa: E402
 from dashboard.ra_safe_view import show_ra_safe_detection  # noqa: E402
 from dashboard.robustness_view import show_robustness_comparison  # noqa: E402
+from dashboard.xai_view import show_ra_safe_xai  # noqa: E402
 from scripts.attack_labels import ATTACK_DISPLAY_NAMES  # noqa: E402
 
 st.set_page_config(
@@ -89,6 +90,7 @@ def main() -> None:
             "CP-Attn-Lite",
             "RA-SAFE Detection",
             "RA-SAFE Robustness",
+            "Explainable AI – RA-SAFE XAI Analysis",
             "Live streaming demo",
             "Explainable alerts",
             "Compare fusions",
@@ -114,6 +116,8 @@ def main() -> None:
         show_ra_safe_detection()
     elif page == "RA-SAFE Robustness":
         show_robustness_comparison()
+    elif page == "Explainable AI – RA-SAFE XAI Analysis":
+        show_ra_safe_xai()
     elif page == "Live streaming demo":
         show_live_streaming()
     elif page == "Explainable alerts":
